@@ -209,13 +209,15 @@ dependencies:
 
 ## 📝 Example Flow
 
-1. User opens `PortfolioPage`.  
-2. `PortfolioCubit` loads data → emits `PortfolioLoading`.  
-3. Repository fetches portfolio → returns `DataSuccess`.  
-4. Cubit emits `PortfolioLoaded` with header + positions.  
-5. `StartLivePricesUseCase` begins stream → UI updates every second.  
-6. User toggles language → `isArabic` flips in state.  
-7. When page closes → `StopLivePricesUseCase` stops the stream.  
+1. `main.dart` takes care of setting up **dependency injection** before the app starts.  
+2. After DI setup, the app runs `BarakaRoot`, which sets up `MaterialApp`.  
+3. User opens `PortfolioPage`.  
+4. `PortfolioCubit` loads data → emits `PortfolioLoading`.  
+5. Repository fetches portfolio → returns `DataSuccess`.  
+6. Cubit emits `PortfolioLoaded` with header + positions.  
+7. `StartLivePricesUseCase` begins stream → UI updates every second.  
+8. User toggles language → `isArabic` flips in state.  
+9. When page closes → `StopLivePricesUseCase` stops the stream.  
 
 ---
 
